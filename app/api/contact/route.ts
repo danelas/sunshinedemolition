@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { esc, telHref, btn, shell, row, sendMail } from "@/lib/mail";
+import { contactWhatsApp, sendWhatsApp } from "@/lib/whatsapp";
 
 export const runtime = "nodejs";
 
@@ -44,11 +45,14 @@ export async function POST(req: Request) {
     <p style="margin:0;white-space:pre-wrap;font-size:15px;line-height:1.5">${esc(message)}</p>`,
   );
 
-  await sendMail({
+  await Promise.all([
+    sendWhatsApp(contactWhatsApp({ name, email, phone, subject, message })),
+    sendMail({
     subject: `Contact: ${subject || `message from ${name}`}`,
     text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\n${message}\n\n${at}`,
     html,
     replyTo: email || undefined,
-  });
+    }),
+  ]);
   return NextResponse.json({ ok: true });
 }

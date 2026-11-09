@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { esc, telHref, btn, shell, row, sendMail } from "@/lib/mail";
 import { leadMessage, sendTelegram } from "@/lib/telegram";
+import { leadWhatsApp, sendWhatsApp } from "@/lib/whatsapp";
 
 export const runtime = "nodejs";
 
@@ -45,9 +46,10 @@ export async function POST(req: Request) {
     <p style="margin:0;white-space:pre-wrap;font-size:15px;line-height:1.5">${esc(lead.details || "(no details given)")}</p>`,
   );
 
-  // Telegram first (instant, on the phone), email alongside. Neither can fail the form.
+  // WhatsApp + Telegram (instant, on the phone), email alongside. Neither can fail the form.
   await Promise.all([
     sendTelegram(leadMessage(lead, tel)),
+    sendWhatsApp(leadWhatsApp(lead)),
     sendMail({
       subject: `New quote request: ${lead.service || "Junk removal"} in ${lead.city || "Broward"} - ${lead.name}`,
       text: `Name: ${lead.name}\nPhone: ${lead.phone}\nCity: ${lead.city}\nService: ${lead.service}\n\n${lead.details}\n\nCall: tel:${tel}\nText: sms:${tel}\n${lead.at}`,
