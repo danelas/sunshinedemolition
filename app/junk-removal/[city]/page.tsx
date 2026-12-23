@@ -110,13 +110,21 @@ export default async function CityPage({ params }: Props) {
         </section>
 
         <section>
+          <div className="wrap prose">
+            <h2>Warehouse &amp; commercial cleanouts in {c.name}</h2>
+            <p>{c.commercial ?? `We clear warehouses, offices, retail units and rental properties across ${c.name} for business owners, landlords and property managers.`} Pallets, racking, shelving, leftover inventory, office furniture and packing waste go in one visit, with after-hours and weekend scheduling, a certificate of insurance on request, and invoicing to your company.</p>
+            <p className="guide-link"><Icon name="pallet" size={18} /><Link href="/services/warehouse-cleanouts">Warehouse cleanouts in Broward County</Link></p>
+          </div>
+        </section>
+
+        <section className="alt">
           <div className="wrap">
             <h2>{c.name} junk removal questions</h2>
             <Faq faqs={faqs} />
           </div>
         </section>
 
-        <section className="alt">
+        <section>
           <div className="wrap">
             <h2>Also serving nearby</h2>
             <ul className="cities">

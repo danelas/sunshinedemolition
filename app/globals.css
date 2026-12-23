@@ -214,3 +214,15 @@ footer a:hover { text-decoration: underline; }
 .guide-links a { color: var(--ink); text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .guides-grid .svc p { flex: 1; }
 @media (min-width: 860px) and (max-width: 1040px) { .hdr nav { gap: 16px; font-size: .8rem; } }
+
+/* commercial band (homepage) */
+.commercial-band { background: var(--ink); color: #fff; }
+.commercial-wrap { max-width: 900px; }
+.commercial-band h2 { color: #fff; }
+.commercial-band p { color: #e6e6e6; font-size: 1.08rem; max-width: 680px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px !important; color: var(--yellow) !important; font-weight: 700; font-size: .82rem !important; text-transform: uppercase; letter-spacing: .08em; }
+.commercial-points { list-style: none; padding: 0; margin: 20px 0 26px; display: grid; gap: 10px 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.commercial-points li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.commercial-points .icon { color: var(--yellow); }
+.commercial-band .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.commercial-ghost { border-color: #fff; color: #fff; }

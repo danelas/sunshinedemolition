@@ -5,6 +5,8 @@ export type City = {
   blurb: string;
   local: string;
   nearby: string[];
+  /** City-specific line for the warehouse and commercial section. */
+  commercial?: string;
 };
 
 export const cities: City[] = [
@@ -13,6 +15,7 @@ export const cities: City[] = [
     blurb: "From Victoria Park bungalows to Las Olas condos and Harbor Beach estates, we run multiple loads a day across Fort Lauderdale, fifteen minutes up I-95 from our Hollywood yard.",
     local: "Condo and high-rise jobs are routine for us: we coordinate with building management on elevator reservations and loading-dock windows, and we handle the paperwork most HOAs ask for before a crew comes in. Older Rio Vista and Poinsettia Heights homes keep us busy with kitchen and bathroom tear-outs ahead of renovations.",
     nearby: ["plantation", "hollywood", "pompano-beach", "sunrise"],
+    commercial: "Fort Lauderdale's warehouses and flex spaces sit near the airport and Port Everglades and along the State Road 84 and Andrews Avenue corridors, and we clear them for tenants, landlords and property managers.",
   },
   {
     slug: "hollywood", name: "Hollywood", zips: ["33019", "33020", "33021", "33023", "33024"],
@@ -25,6 +28,7 @@ export const cities: City[] = [
     blurb: "Right next door to our Hollywood yard. From the Dania Beach Pier and the beachside condos to Antique Row on Federal Highway and the neighborhoods west of I-95, a crew can usually be at your door the same day.",
     local: "Dania Beach mixes older single-family homes, waterfront properties along the canals and marinas, and a busy commercial strip near the airport and the port. That means a steady run of estate cleanouts, garage and shed clear-outs, renovation debris from homes being updated, and furniture and fixture removal for shops and offices changing hands. Because we are only a few minutes away, small single-item pickups are just as welcome as full-trailer jobs.",
     nearby: ["hollywood", "fort-lauderdale", "hallandale-beach", "davie"],
+    commercial: "Dania Beach's commercial strip between the airport and the port is full of small warehouses, marine businesses and flex units, all a few minutes from our Hollywood yard.",
   },
   {
     slug: "pembroke-pines", name: "Pembroke Pines", zips: ["33023", "33024", "33025", "33026", "33027", "33028", "33029"],
@@ -37,6 +41,7 @@ export const cities: City[] = [
     blurb: "From historic East Miramar to the newer communities out west near the Everglades, we cover all of Miramar with same-day and next-day pickups.",
     local: "Miramar homeowners call us most for move-out cleanouts, hot-tub and above-ground pool removal, and hurricane-season yard debris. The commercial parks along Miramar Parkway bring us office furniture and warehouse cleanouts, usually scheduled after hours to avoid disrupting tenants.",
     nearby: ["pembroke-pines", "hollywood", "hallandale-beach", "weston"],
+    commercial: "Miramar's business parks, including the Miramar Park of Commerce, keep us busy with warehouse turnovers, office furniture removal and after-hours cleanouts.",
   },
   {
     slug: "davie", name: "Davie", zips: ["33314", "33324", "33325", "33328", "33330", "33331"],
@@ -55,12 +60,14 @@ export const cities: City[] = [
     blurb: "Sawgrass Mills retail, the Amerant Bank Arena district and thousands of townhomes and condos. We serve every corner of Sunrise.",
     local: "Condo and townhome associations in Sunrise regularly bring us in for common-area cleanouts, clubhouse renovations and bulk-pickup overflow. For individual units we handle furniture, appliances and renovation debris, and we know which buildings require certificates of insurance ahead of time.",
     nearby: ["plantation", "coral-springs", "fort-lauderdale", "weston"],
+    commercial: "Sunrise's office parks and the Sawgrass International Corporate Park bring us steady office and warehouse cleanouts, usually scheduled after hours so tenants aren't disrupted.",
   },
   {
     slug: "pompano-beach", name: "Pompano Beach", zips: ["33060", "33062", "33063", "33064", "33069"],
     blurb: "Beachside condos, the Cresthaven and Kendall Green neighborhoods, and the industrial corridor along Powerline Road. Residential and commercial service across Pompano.",
     local: "Pompano Beach's industrial and warehouse district gives us a lot of commercial cleanouts: racking, pallets, fixtures and tenant-improvement demolition. On the residential side we clear out older ranch homes and waterfront properties being readied for sale.",
     nearby: ["deerfield-beach", "coral-springs", "fort-lauderdale", "sunrise"],
+    commercial: "Pompano Beach has one of Broward's busiest industrial areas, with warehouses along Powerline Road and around the Pompano Beach Airpark, and commercial cleanouts are a big part of our work there.",
   },
   {
     slug: "coral-springs", name: "Coral Springs", zips: ["33065", "33067", "33071", "33076"],
@@ -79,6 +86,7 @@ export const cities: City[] = [
     blurb: "The northern edge of Broward. Century Village, beachside condos and the Hillsboro corridor are all in our regular rotation.",
     local: "Deerfield Beach brings us a lot of senior-community and estate cleanouts, where families need a crew that is patient, respectful and fast. We also serve the light-industrial area near Powerline Road and SW 10th Street with warehouse and office cleanouts.",
     nearby: ["pompano-beach", "coral-springs", "fort-lauderdale", "sunrise"],
+    commercial: "Deerfield Beach's light-industrial area near Powerline Road and SW 10th Street sends us warehouse and office cleanouts, from a few pallets to a full unit.",
   },
   {
     slug: "hallandale-beach", name: "Hallandale Beach", zips: ["33009"],

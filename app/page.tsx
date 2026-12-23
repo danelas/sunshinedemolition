@@ -50,6 +50,26 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="commercial-band" id="commercial">
+          <div className="wrap commercial-wrap">
+            <div>
+              <p className="eyebrow"><Icon name="pallet" size={18} />Commercial &amp; warehouse</p>
+              <h2>Warehouse and commercial cleanouts</h2>
+              <p>Tenant move-outs, closings, lease turnovers and dead stock. We clear pallets, racking, shelving, inventory and office furniture from warehouses and commercial units across Broward, on your schedule.</p>
+              <ul className="commercial-points">
+                <li><Icon name="clock" size={18} />After-hours and weekend scheduling</li>
+                <li><Icon name="shield" size={18} />Certificate of insurance on request</li>
+                <li><Icon name="clipboard" size={18} />Firm flat quote, invoiced to your company</li>
+                <li><Icon name="truck" size={18} />Steel, cardboard and pallets recycled when possible</li>
+              </ul>
+              <div className="ctas">
+                <a className="btn btn-primary" href="/services/warehouse-cleanouts#quote" data-cta="commercial-quote"><Icon name="clipboard" size={18} />Get a commercial quote</a>
+                <a className="btn btn-ghost commercial-ghost" href={site.phoneHref} data-cta="commercial-call"><Icon name="phone" size={18} />{site.phone}</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="alt" id="how">
           <div className="wrap">
             <h2>How it works</h2>

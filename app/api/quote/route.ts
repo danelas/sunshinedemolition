@@ -24,13 +24,15 @@ export async function POST(req: Request) {
     city: (body.city || "").trim().slice(0, 80),
     service: (body.service || "").trim().slice(0, 80),
     details: (body.details || "").trim().slice(0, 2000),
+    company: (body.company || "").trim().slice(0, 120),
+    size: (body.size || "").trim().slice(0, 80),
     at: new Date().toISOString(),
   };
   console.log("QUOTE_LEAD", JSON.stringify({ ...lead, ua: req.headers.get("user-agent") || "" }));
 
   const tel = telHref(lead.phone);
   const html = shell(
-    "New quote request",
+    lead.company ? "New commercial quote request" : "New quote request",
     `${esc(lead.service || "Junk removal")} in ${esc(lead.city || "Broward County")}`,
     `<div style="margin:0 0 20px">
       ${tel ? btn(`tel:${tel}`, `&#128222; Call ${esc(lead.phone)}`, "#f5c400") : ""}
@@ -38,6 +40,8 @@ export async function POST(req: Request) {
     </div>
     <table style="border-collapse:collapse;width:100%;font-size:15px">
       ${row("Name", `<strong>${esc(lead.name)}</strong>`)}
+      ${lead.company ? row("Company", `<strong>${esc(lead.company)}</strong>`) : ""}
+      ${lead.size ? row("Space", esc(lead.size)) : ""}
       ${row("Phone", `<a href="tel:${tel}" style="color:#141414">${esc(lead.phone)}</a>`)}
       ${row("City", esc(lead.city || "-"))}
       ${row("Service", esc(lead.service || "-"))}
@@ -51,8 +55,8 @@ export async function POST(req: Request) {
     sendTelegram(leadMessage(lead, tel)),
     sendWhatsApp(leadWhatsApp(lead)),
     sendMail({
-      subject: `New quote request: ${lead.service || "Junk removal"} in ${lead.city || "Broward"} - ${lead.name}`,
-      text: `Name: ${lead.name}\nPhone: ${lead.phone}\nCity: ${lead.city}\nService: ${lead.service}\n\n${lead.details}\n\nCall: tel:${tel}\nText: sms:${tel}\n${lead.at}`,
+      subject: `${lead.company ? "[Commercial] " : ""}New quote request: ${lead.service || "Junk removal"} in ${lead.city || "Broward"} - ${lead.company || lead.name}`,
+      text: `Name: ${lead.name}\n${lead.company ? `Company: ${lead.company}\n` : ""}${lead.size ? `Space: ${lead.size}\n` : ""}Phone: ${lead.phone}\nCity: ${lead.city}\nService: ${lead.service}\n\n${lead.details}\n\nCall: tel:${tel}\nText: sms:${tel}\n${lead.at}`,
       html,
     }).catch((e) => console.error("QUOTE_EMAIL_FAILED", e)),
   ]);

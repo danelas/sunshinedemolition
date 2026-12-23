@@ -35,12 +35,13 @@ const waDigits = (phone: string) => {
   return d.length === 10 ? `1${d}` : d;
 };
 
-export function leadWhatsApp(l: { name: string; phone: string; city: string; service: string; details: string }): string {
+export function leadWhatsApp(l: { name: string; phone: string; city: string; service: string; details: string; company?: string; size?: string }): string {
   const d = waDigits(l.phone);
   return [
-    `🟡 *New quote request*`,
+    l.company ? `🏢 *New COMMERCIAL quote request*` : `🟡 *New quote request*`,
     `${l.service || "Junk removal"} in ${l.city || "Broward County"}`,
     ``,
+    l.company ? `🏢 ${l.company}${l.size ? ` (${l.size})` : ""}` : null,
     `👤 ${l.name}`,
     `📞 ${l.phone}`,
     d ? `💬 WhatsApp them: https://wa.me/${d}` : null,

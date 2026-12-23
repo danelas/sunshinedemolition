@@ -5,7 +5,7 @@ import type { SVGProps } from "react";
 export type IconName =
   | "phone" | "message" | "mail" | "pin" | "clock" | "check" | "arrow"
   | "truck" | "hammer" | "fridge" | "palm" | "building" | "heart-home"
-  | "shield" | "bolt" | "tag" | "home" | "camera" | "clipboard" | "broom" | "sun";
+  | "shield" | "bolt" | "tag" | "home" | "camera" | "clipboard" | "broom" | "sun" | "pallet";
 
 const paths: Record<IconName, React.ReactNode> = {
   phone: <path d="M5 4h3.2l1.6 4-2 1.4a11 11 0 0 0 6.8 6.8l1.4-2 4 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.5 16.5 0 0 1 3.4 5.7 1.6 1.6 0 0 1 5 4Z" />,
@@ -30,6 +30,8 @@ const paths: Record<IconName, React.ReactNode> = {
   camera: <><path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.5L9 4.5h6L16.5 7H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5Z" /><circle cx="12" cy="13" r="3.3" /></>,
   clipboard: <><rect x="5" y="4.5" width="14" height="16.5" rx="2" /><path d="M9 4.5V3h6v1.5" /><path d="m8.8 13 2.2 2.2 4.2-4.4" /></>,
   broom: <><path d="M14.5 3 11 11" /><path d="M7.5 10.5 14 13.5l-2.5 7-8-3.5Z" /><path d="m6.5 15.5 1 3M9.5 16.8l.7 2.6" /><path d="M17 17.5h4M18.5 20.5h3" /></>,
+  // Boxes stacked on a pallet: warehouse work.
+  pallet: <><rect x="4" y="10" width="7" height="6" rx=".6" /><rect x="13" y="10" width="7" height="6" rx=".6" /><rect x="8.5" y="4" width="7" height="6" rx=".6" /><path d="M2.5 18h19M2.5 21h19M4.5 18v3M12 18v3M19.5 18v3" /></>,
   sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></>,
 };
 

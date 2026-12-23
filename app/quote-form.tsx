@@ -4,7 +4,7 @@ import { Icon } from "@/app/icons";
 
 type State = "idle" | "sending" | "ok" | "err";
 
-export default function QuoteForm({ defaultCity = "", defaultService = "Junk Removal" }: { defaultCity?: string; defaultService?: string } = {}) {
+export default function QuoteForm({ defaultCity = "", defaultService = "Junk Removal", commercial = false }: { defaultCity?: string; defaultService?: string; commercial?: boolean } = {}) {
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState("");
 
@@ -33,12 +33,18 @@ export default function QuoteForm({ defaultCity = "", defaultService = "Junk Rem
 
   return (
     <form className="card" id="quote" onSubmit={onSubmit}>
-      <h2>Get a free quote</h2>
-      <p className="sub">Tell us what needs to go. We reply fast, usually within the hour.</p>
+      <h2>{commercial ? "Get a commercial quote" : "Get a free quote"}</h2>
+      <p className="sub">{commercial ? "Tell us about the space. We can quote from photos or a quick walkthrough, usually the same day." : "Tell us what needs to go. We reply fast, usually within the hour."}</p>
       <div className="row2">
         <div className="field"><label htmlFor="q-name">Name</label><input id="q-name" name="name" required autoComplete="name" /></div>
         <div className="field"><label htmlFor="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" required autoComplete="tel" /></div>
       </div>
+      {commercial && (
+        <div className="row2">
+          <div className="field"><label htmlFor="q-company">Company</label><input id="q-company" name="company" autoComplete="organization" /></div>
+          <div className="field"><label htmlFor="q-size">Space size</label><input id="q-size" name="size" placeholder="e.g. 8,000 sq ft" /></div>
+        </div>
+      )}
       <div className="row2">
         <div className="field"><label htmlFor="q-city">City</label><input id="q-city" name="city" placeholder="Fort Lauderdale" defaultValue={defaultCity} autoComplete="address-level2" /></div>
         <div className="field"><label htmlFor="q-service">Service</label>
@@ -46,7 +52,8 @@ export default function QuoteForm({ defaultCity = "", defaultService = "Junk Rem
             <option>Junk Removal</option>
             <option>Appliance & Furniture Removal</option>
             <option>Yard & Storm Debris Removal</option>
-            <option>Home, Office & Warehouse Cleanouts</option>
+            <option>Home & Office Cleanouts</option>
+            <option>Warehouse Cleanouts</option>
             <option>Hoarder Cleanouts</option>
             <option>Demolition</option>
             <option>Demolition Cleanup</option>
@@ -54,7 +61,7 @@ export default function QuoteForm({ defaultCity = "", defaultService = "Junk Rem
           </select>
         </div>
       </div>
-      <div className="field"><label htmlFor="q-details">What needs to go?</label><textarea id="q-details" name="details" placeholder="e.g. old couch, fridge and a small shed in the backyard" /></div>
+      <div className="field"><label htmlFor="q-details">{commercial ? "What\u2019s in the space?" : "What needs to go?"}</label><textarea id="q-details" name="details" placeholder={commercial ? "e.g. 40 pallets, 6 rows of racking, office furniture, lease ends the 30th" : "e.g. old couch, fridge and a small shed in the backyard"} /></div>
       <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <button className="btn btn-primary" type="submit" disabled={state === "sending"} style={{ width: "100%" }} data-cta="form-submit">
         {state === "sending" ? "Sending…" : "Send my free quote request"}

@@ -73,7 +73,7 @@ export default async function ServicePage({ params }: Props) {
                 <a className="btn btn-ghost" style={{ borderColor: "#fff", color: "#fff" }} href="#quote" data-cta="hero-quote">Get a free quote</a>
               </div>
             </div>
-            <QuoteForm defaultService={s.title} />
+            <QuoteForm defaultService={s.title} commercial={s.commercial} />
           </div>
         </div>
 
@@ -103,7 +103,20 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </section>
 
-        <section>
+        {s.audience && (
+          <section>
+            <div className="wrap">
+              <h2>Who we work with</h2>
+              <ul className="guide-list guide-list-cards">
+                {s.audience.map((a) => (
+                  <li key={a.title}><span className="gl-icon"><Icon name="check" size={20} /></span><span><strong>{a.title}</strong>{a.text}</span></li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        <section className={s.audience ? "alt" : undefined}>
           <div className="wrap">
             <h2>Common questions</h2>
             <Faq faqs={s.faqs} />

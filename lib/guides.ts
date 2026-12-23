@@ -574,6 +574,82 @@ export const guides: Guide[] = [
       { q: "Can you empty the house before demolition?", a: "Yes. We remove furniture, appliances and junk and clear the lot of sheds, fences and other structures so the demolition contractor starts with an empty shell." },
     ],
   },
+  {
+    slug: "warehouse-cleanout-checklist",
+    icon: "pallet",
+    title: "Warehouse Cleanout Checklist",
+    metaTitle: "Warehouse Cleanout Checklist: Plan a Move-Out, Closing or Lease Turnover",
+    description:
+      "A step-by-step warehouse cleanout checklist for tenants, business owners and property managers: what to sort, what needs special handling, how to plan around your lease, and how to finish with a clean landlord walkthrough.",
+    quickAnswer:
+      "A warehouse cleanout goes smoothly when you plan it in four stages. First, decide what stays, what gets sold or donated, and what goes. Second, separate anything that needs special handling: chemicals, batteries, fluorescent tubes, electronics holding data. Third, book the removal around your lease deadline, dock access and business hours. Fourth, finish with a broom-clean sweep and a walkthrough with the landlord, with photos for your records. Most commercial leases expect the space returned empty and clean, so check yours before you schedule.",
+    formService: "Warehouse Cleanouts",
+    relatedService: "warehouse-cleanouts",
+    updated: "2026-12-22",
+    sections: [
+      {
+        heading: "4 to 6 weeks out: plan",
+        list: [
+          { icon: "clipboard", title: "Read the lease", text: "Find the surrender clause. Many commercial leases require the space returned empty and broom-clean, sometimes with racking, signage or build-outs removed. Know the deadline and what counts as done." },
+          { icon: "check", title: "Decide what stays", text: "Walk the space and tag what you're keeping, selling, donating or tossing. Colored tape or labels on racks and pallets save a lot of questions on cleanout day." },
+          { icon: "tag", title: "Sell or liquidate first", text: "Usable racking, forklifts, shelving and sellable stock often have resale value. Give buyers time to pick up before the cleanout crew arrives." },
+          { icon: "camera", title: "Get a quote early", text: "Send photos or book a walkthrough a few weeks ahead so you have a firm price and a date locked in before the lease deadline gets close." },
+        ],
+      },
+      {
+        heading: "Set aside anything that needs special handling",
+        body: [
+          "Ordinary warehouse contents, like pallets, racking, shelving, cardboard, furniture and general inventory, can all go in a standard cleanout. A few things can't go in a regular load and should be identified before cleanout day.",
+        ],
+        table: {
+          head: ["Item", "Standard cleanout?", "What to do"],
+          highlight: 1,
+          rows: [
+            ["Pallets, racking, shelving, cardboard", "Yes", "Removed and recycled when possible"],
+            ["Office furniture, cubicles, files", "Yes", "Removed; usable furniture donated when possible"],
+            ["Leftover or damaged inventory", "Yes", "Removed; ask if you need proof of disposal for your records"],
+            ["Computers, servers, drives", "Hardware yes, data no", "Wipe or destroy drives first; data destruction is your responsibility"],
+            ["Fluorescent tubes and batteries", "Special handling", "These are regulated as universal waste; flag them up front"],
+            ["Chemicals, solvents, fuel, bulk paint", "No", "Use a licensed hazardous-waste hauler"],
+            ["Compressed gas cylinders", "No", "Return to the gas supplier or use a specialist"],
+          ],
+        },
+      },
+      {
+        heading: "1 to 2 weeks out: prepare the space",
+        list: [
+          { icon: "check", text: "Confirm dock, freight elevator or loading-zone access for cleanout day, and any building rules on work hours." },
+          { icon: "check", text: "Ask the landlord or property manager whether they need a certificate of insurance from the cleanout crew." },
+          { icon: "check", text: "Move everything you're keeping out, or mark it clearly, so nothing gets hauled by mistake." },
+          { icon: "check", text: "Pull files, documents and anything confidential. Shred or remove them yourself before the crew starts." },
+          { icon: "check", text: "Schedule utility shutoffs or transfers for after the cleanout, not before. The crew needs lights." },
+        ],
+      },
+      {
+        heading: "Cleanout day",
+        list: [
+          { icon: "pallet", title: "Racking and shelving come down", text: "Pallet racking and steel shelving are disassembled and loaded, and the steel goes to recycling when possible." },
+          { icon: "truck", title: "Everything else is loaded", text: "Pallets, inventory, furniture and packing waste are carried out and hauled the same day." },
+          { icon: "broom", title: "Broom-clean finish", text: "The floor is swept and the space is left empty and ready for the walkthrough." },
+        ],
+      },
+      {
+        heading: "After: close it out",
+        list: [
+          { icon: "camera", text: "Photograph every area of the empty space with the date, in case the deposit or condition is ever questioned." },
+          { icon: "clipboard", text: "Do the walkthrough with the landlord or property manager and get sign-off in writing." },
+          { icon: "check", text: "Return keys and access cards, and update the business address with suppliers and carriers." },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How long does a warehouse cleanout take?", a: "It depends on the size and how full the space is. Small units are often cleared in a few hours, while large spaces full of racking and inventory can take a full day or more. A walkthrough gives you a firm timeline along with the price." },
+      { q: "Do I have to remove pallet racking at the end of a lease?", a: "Often, yes. Many commercial leases require tenant-installed racking to be removed and the space returned empty. Check the surrender clause in your lease or ask your landlord." },
+      { q: "Can you clean out a warehouse after hours?", a: "Yes. Sunshine Demolition works 6 AM to 11 PM, seven days a week, so cleanouts can be scheduled around business hours or a dock schedule." },
+      { q: "What happens to the pallets and steel?", a: "Usable pallets and steel racking are recycled or reused whenever possible, and cardboard goes to recycling. The rest goes to licensed Broward County facilities." },
+      { q: "Can the cleanout be invoiced to our company?", a: "Yes. We can invoice the business, the property manager or the landlord directly." },
+    ],
+  },
 ];
 
 /** Card blurb: the description trimmed to about 150 characters on a word boundary. */

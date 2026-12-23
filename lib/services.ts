@@ -8,6 +8,10 @@ export type Service = {
   intro: string;
   items: string[];
   faqs: { q: string; a: string }[];
+  /** Business-facing service: quote form asks for company + space size. */
+  commercial?: boolean;
+  /** Optional "who we work with" list shown on the service page. */
+  audience?: { title: string; text: string }[];
 };
 
 export const services: Service[] = [
@@ -64,13 +68,46 @@ export const services: Service[] = [
   {
     slug: "cleanouts",
     icon: "building",
-    title: "Home, Office & Warehouse Cleanouts",
-    short: "Estate cleanouts, move-outs, evictions, retail and commercial properties.",
+    title: "Home & Office Cleanouts",
+    short: "Estate cleanouts, move-outs, evictions, foreclosures, offices and retail spaces.",
     intro: "When an entire space needs to be emptied, we send a crew that can do it in a day. Estates, rentals between tenants, foreclosures, offices closing or relocating, retail shops and warehouses. You tell us what stays and we remove everything else.",
-    items: ["Estate and probate cleanouts", "Move-out and tenant-turnover cleanouts", "Eviction and foreclosure cleanouts", "Office, retail and restaurant cleanouts", "Warehouse racking, pallets and inventory disposal", "Storage-unit cleanouts"],
+    items: ["Estate and probate cleanouts", "Move-out and tenant-turnover cleanouts", "Eviction and foreclosure cleanouts", "Office, retail and restaurant cleanouts", "Storage-unit cleanouts"],
     faqs: [
       { q: "Can you work with a realtor or property manager instead of me?", a: "Yes. We regularly coordinate directly with agents, property managers and attorneys and can invoice the estate or company." },
       { q: "Do you sort for valuables or documents?", a: "If you ask us to, we set aside anything that looks personal or valuable (photos, documents, jewelry, cash) for you to review before it goes." },
+    ],
+  },
+  {
+    slug: "warehouse-cleanouts",
+    icon: "pallet",
+    title: "Warehouse Cleanouts",
+    short: "Pallets, racking, shelving, leftover inventory, office furniture and packing waste cleared from warehouses, flex spaces and commercial units across Broward.",
+    intro: "When a tenant moves out, a business downsizes or relocates, or a property manager needs a unit ready for the next lease, we clear the whole space: pallets, pallet racking and steel shelving, leftover and damaged inventory, office furniture, packing waste and whatever else was left behind. Crews work around your schedule, including early mornings, evenings and weekends, and we leave the floor broom-clean for the landlord walkthrough. Send photos or book a quick walkthrough and you get a firm flat price before any work starts.",
+    commercial: true,
+    items: [
+      "Pallets, crates and skids",
+      "Pallet racking and steel shelving taken down and hauled",
+      "Leftover, damaged, obsolete or returned inventory",
+      "Office furniture, cubicles, break-room appliances and files",
+      "Cardboard, shrink wrap and packing waste",
+      "Workbenches, storage cages, carts and old equipment",
+      "Light interior tear-outs: partition walls, drop ceilings, flooring",
+      "Abandoned tenant property and eviction cleanouts",
+    ],
+    audience: [
+      { title: "Property managers and landlords", text: "Units turned around between tenants, cleared to broom-clean for the next lease." },
+      { title: "Businesses moving or closing", text: "Everything you aren't taking, gone on your timeline, often the same day." },
+      { title: "Commercial real estate agents", text: "Vacant spaces cleared before listing photos and showings." },
+      { title: "Logistics and distribution tenants", text: "Old racking, pallets and dead stock removed between contracts." },
+      { title: "Contractors and build-out crews", text: "Tenant-improvement tear-out and debris hauled so the build-out starts clean." },
+    ],
+    faqs: [
+      { q: "Can you work after hours or on weekends?", a: "Yes. We're available 6 AM to 11 PM, seven days a week, and can schedule around business hours, dock schedules or a lease-end deadline." },
+      { q: "Can you provide a certificate of insurance?", a: "Yes. We can send a certificate of insurance to your property manager, landlord or building management before the crew arrives." },
+      { q: "Do you take down pallet racking and shelving?", a: "Yes. We disassemble standard pallet racking and steel shelving, haul it away, and recycle the steel whenever possible." },
+      { q: "Can you invoice our company?", a: "Yes. We can invoice the business, property manager or landlord directly." },
+      { q: "How is a warehouse cleanout priced?", a: "By the volume of material and the labor involved. After photos or a short walkthrough we give you a firm flat price, and it includes loading, hauling, disposal fees and the final sweep." },
+      { q: "What can't you take?", a: "Hazardous materials such as chemicals, solvents, fuel, bulk paint, compressed gas cylinders, and anything containing asbestos. Fluorescent tubes and batteries need special handling, so mention them up front and we'll tell you the options." },
     ],
   },
   {
